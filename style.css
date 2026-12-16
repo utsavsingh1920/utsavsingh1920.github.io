@@ -880,152 +880,16 @@ img, video, canvas, svg, iframe { max-width: 100%; }
   .hero-actions .button { max-width: 100%; }
 }
 
-/* =========================================================
-   FINAL MOBILE WIDTH SAFETY PATCH
-   Keeps every page section inside the device viewport.
-   ========================================================= */
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
 
-body {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  overflow-x: clip;
-  position: relative;
-}
-
-@media (max-width: 900px) {
-  .wrap,
+/* Full-width desktop header: background and bottom border span the viewport. */
+@media (min-width: 901px) {
   .topbar {
-    width: calc(100% - 32px);
-    max-width: calc(100% - 32px);
-    min-width: 0;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  main,
-  section,
-  .hero,
-  .section,
-  .about-grid,
-  .skills-grid,
-  .projects-grid,
-  .project-card,
-  .academic-card,
-  .education-grid,
-  .contact-panel,
-  .project-body,
-  .academic-body {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .hero {
-    width: calc(100% - 32px);
-    overflow: clip;
-  }
-
-  .hero-copy,
-  .hero-visual {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .hero-visual {
     width: 100%;
-    overflow: clip;
-  }
-
-  .orbit,
-  .orbit-b {
-    max-width: 100%;
-  }
-
-  .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-card,
-  .project-image,
-  .project-body,
-  .academic-image,
-  .academic-body {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .project-image img,
-  .academic-image img,
-  .portrait-frame img {
-    max-width: 100%;
-  }
-
-  .contact-panel {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-links,
-  .tags,
-  .hero-actions,
-  .socials {
-    min-width: 0;
-    max-width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .project-links a,
-  .contact-details b,
-  .hero h2,
-  .hero-text {
-    overflow-wrap: anywhere;
-  }
-}
-
-@media (max-width: 600px) {
-  .topbar {
-    width: calc(100% - 32px);
-    max-width: calc(100% - 32px);
-  }
-
-  .hero h1 {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  .eyebrow {
-    max-width: 100%;
-    white-space: normal;
-  }
-
-  .about-grid,
-  .education-grid,
-  .contact-panel,
-  .academic-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-facts,
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .demo-modal,
-  .demo-dialog {
-    min-width: 0;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 360px) {
-  .about-facts,
-  .skills-grid {
-    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: clamp(24px, 5vw, 80px);
+    padding-right: clamp(24px, 5vw, 80px);
+    box-sizing: border-box;
   }
 }
