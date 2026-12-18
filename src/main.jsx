@@ -1,0 +1,134 @@
+import React, { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  Menu, X, Play, Download, Code2, Smartphone, Layers3, Sparkles, MapPin,
+  GraduationCap, ExternalLink, ChevronUp, Terminal, Database, Globe, Cpu
+} from 'lucide-react'
+import './style.css'
+
+const A = '/assets/'
+const projects = [
+  { name:'PINWRON', category:'Visual discovery · Mobile application', number:'01', image:'images/pinwron.png', video:'videos/pinwron-demo.mp4', github:'https://github.com/utsavsingh1920/pinwron', apk:'https://github.com/utsavsingh1920/pinwron/releases/latest', description:'A Pinterest-inspired visual discovery app. Explore image ideas, browse categories, search content, create Pins from your gallery, save favourites and organize them into collections.', tags:['Flutter','Dart','Material 3','GoRouter','SharedPreferences','Image Picker'], featured:true },
+  { name:'SONEXA', category:'Music player · Mobile application', number:'02', image:'images/sonexa.png', video:'videos/sonexa-demo.mp4', github:'https://github.com/utsavsingh1920/SONEXA', apk:'https://github.com/utsavsingh1920/SONEXA/releases/latest', description:'A Flutter music app with a home screen, music search, library, playback controls and a mini player. Focused on mobile UI, music playback and song discovery.', tags:['Flutter','Dart','REST APIs','Audio'] },
+  { name:'FREEGI', category:'Grocery delivery · Mobile application', number:'03', image:'images/freegi.png', video:'videos/freegi-demo.mp4', github:'https://github.com/utsavsingh1920/freegi', apk:'https://github.com/utsavsingh1920/freegi/releases/latest', description:'A grocery delivery application concept focused on a smooth shopping journey, product discovery and an intuitive mobile experience.', tags:['Flutter','Dart','Location','Local Storage'] },
+  { name:'DHANVIQ', category:'Personal finance · Mobile application', number:'04', image:'images/dhanviq.png', video:'videos/dhanviq-demo.mp4', github:'https://github.com/utsavsingh1920/DHANVIQ', apk:'https://github.com/utsavsingh1920/DHANVIQ/releases/latest', description:'A personal finance app to record income and expenses, set monthly budgets, manage savings goals and view spending insights. Data is stored locally.', tags:['Flutter','Dart','SharedPreferences','Local Storage'] },
+]
+const skills = [
+  {icon:Code2,title:'Flutter & Dart',detail:'Cross-platform app development'},
+  {icon:Layers3,title:'Architecture',detail:'MVVM · Clean Architecture · SOLID'},
+  {icon:Cpu,title:'State management',detail:'Bloc · Cubit'},
+  {icon:Globe,title:'API integration',detail:'REST APIs · Dio · JSON'},
+  {icon:Database,title:'Local storage',detail:'SQLite · SharedPreferences'},
+  {icon:Terminal,title:'Developer tools',detail:'Git · GitHub · Firebase'},
+]
+const navItems = [['About','about'],['Skills','skills'],['Projects','projects'],['Education','education'],['Contact','contact']]
+
+function App(){
+  const [menuOpen,setMenuOpen] = useState(false)
+  const [active,setActive] = useState('home')
+  const [demo,setDemo] = useState(null)
+  const [showTop,setShowTop] = useState(false)
+  useEffect(()=>{
+    const onScroll=()=>{
+      setShowTop(window.scrollY>500)
+      const current=navItems.map(([,id])=>document.getElementById(id)).filter(Boolean).find(el=>el.getBoundingClientRect().top<180 && el.getBoundingClientRect().bottom>180)
+      if(current) setActive(current.id)
+      else if(window.scrollY<300) setActive('home')
+    }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll()
+    return ()=>window.removeEventListener('scroll',onScroll)
+  },[])
+  useEffect(()=>{
+    const onKey=e=>{if(e.key==='Escape')setDemo(null)}
+    window.addEventListener('keydown',onKey)
+    return ()=>window.removeEventListener('keydown',onKey)
+  },[])
+  useEffect(()=>{document.body.style.overflow=demo?'hidden':'';return()=>{document.body.style.overflow=''}},[demo])
+  const closeMenu=()=>setMenuOpen(false)
+  return <>
+    <header className="topbar">
+      <div className="topbar-inner container">
+        <a className="brand" href="#home" onClick={closeMenu}>US<span>.</span></a>
+        <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
+        <nav className={`nav ${menuOpen?'nav-open':''}`}>
+          {navItems.map(([label,id])=><a key={id} className={active===id?'active':''} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-resume" href={`${A}files/Resume_Utsav_Singh.pdf`} download onClick={closeMenu}>Resume <Download size={15}/></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section className="hero container" id="home">
+        <div className="hero-copy">
+          <div className="availability"><span className="pulse"/> OPEN TO OPPORTUNITIES</div>
+          <p className="eyebrow">HELLO, I'M</p>
+          <h1>Utsav<br/><span className="gradient-text">Singh</span><span className="hero-period">.</span></h1>
+          <div className="role-line"><span className="role-mark"/> Flutter Developer <i>·</i> Mobile App Engineer</div>
+          <p className="hero-description">I build thoughtful mobile experiences with <strong>Flutter and Dart</strong> — turning ideas into useful, intuitive applications.</p>
+          <div className="hero-buttons">
+            <a className="btn btn-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
+            <a className="btn btn-secondary" href={`${A}files/Resume_Utsav_Singh.pdf`} download>Download résumé <Download size={16}/></a>
+          </div>
+          <div className="hero-socials">
+            <a href="https://github.com/utsavsingh1920" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight/></a>
+            <a href="https://www.linkedin.com/in/utsavsingh-it/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ArrowUpRight/></a>
+            <a href="mailto:singhutsav0007@gmail.com"><Mail/> Email <ArrowUpRight/></a>
+          </div>
+        </div>
+        <div className="hero-art">
+          <div className="art-glow"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/>
+          <div className="portrait-wrap"><img src={`${A}images/utsav.jpeg`} alt="Utsav Singh"/></div>
+          <div className="floating-card flutter-card"><span className="flutter-symbol">F</span><div><b>Flutter</b><small>Building for every screen</small></div></div>
+          <div className="floating-card score-card"><strong>9.63</strong><div><b>CGPA</b><small>University of Mumbai</small></div></div>
+          <div className="art-caption">DESIGN MINDED <span/> CODE DRIVEN</div>
+          <div className="orbit-dot dot-a"/><div className="orbit-dot dot-b"/>
+        </div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/><span className="hero-count">01 <i>/</i> 05</span></div>
+      </section>
+
+      <div className="marquee"><div className="marquee-track">{Array.from({length:2}).map((_,i)=><span key={i}>FLUTTER <b>✳</b> DART <b>✳</b> MOBILE EXPERIENCES <b>✳</b> CLEAN ARCHITECTURE <b>✳</b> UI ENGINEERING <b>✳</b> BUILD · LEARN · IMPROVE <b>✳</b></span>)}</div></div>
+
+      <section className="section container" id="about">
+        <SectionHeading index="01" eyebrow="A LITTLE ABOUT ME" title={<>Curiosity in.<br/><span className="gradient-text">Good products out.</span></>}/>
+        <div className="about-layout">
+          <div className="about-main"><span className="quote-mark">“</span><p>I'm Utsav Singh, an IT graduate from the University of Mumbai who enjoys building mobile apps with Flutter and Dart. I care about clean interfaces, thoughtful user experiences and writing maintainable code.</p><div className="about-signature">Utsav Singh <span>— Flutter Developer</span></div></div>
+          <div className="about-facts">
+            <Fact icon={MapPin} label="BASED IN" value="Mumbai, Maharashtra"/>
+            <Fact icon={GraduationCap} label="EDUCATION" value="B.Sc. Information Technology"/>
+            <Fact icon={Layers3} label="SPECIALIZATION" value="Flutter / Mobile Development"/>
+            <Fact icon={Sparkles} label="ACADEMIC SCORE" value="9.63 / 10 CGPA"/>
+          </div>
+        </div>
+      </section>
+
+      <section className="section skills-section" id="skills"><div className="container">
+        <SectionHeading index="02" eyebrow="WHAT I WORK WITH" title={<>A practical<br/><span className="gradient-text">toolkit.</span></>} note="The tools and concepts I use to turn product ideas into reliable mobile experiences."/>
+        <div className="skills-grid">{skills.map((s,i)=><motion.div className="skill-card" key={s.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.06}}><div className="skill-icon"><s.icon size={21}/></div><div><h3>{s.title}</h3><p>{s.detail}</p></div><span className="skill-arrow"><ArrowUpRight size={17}/></span></motion.div>)}</div>
+        <div className="skill-footnote"><span className="mini-dot"/> Always learning, always building.</div>
+      </div></section>
+
+      <section className="section container" id="projects">
+        <div className="section-heading projects-heading"><div><p className="section-kicker">SELECTED WORK <span>/ 03</span></p><h2>Projects with<br/><span className="gradient-text">a purpose.</span></h2></div><p className="section-note">A selection of mobile applications and an academic project that helped me learn by building.</p></div>
+        <div className="projects-grid">{projects.map((p,i)=><motion.article className={`project-card ${p.featured?'featured-project':''}`} key={p.name} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.5,delay:i*.07}}>
+          <div className="project-visual"><div className="project-topline"><span>PROJECT {p.number}</span>{p.featured&&<em>FEATURED</em>}</div><img src={`${A}${p.image}`} alt={`${p.name} application preview`} loading="lazy"/><a className="image-link" href={p.github} target="_blank" rel="noreferrer" aria-label={`View ${p.name} on GitHub`}><ArrowUpRight/></a></div>
+          <div className="project-content"><p className="project-category">{p.category}</p><h3>{p.name}</h3><p className="project-description">{p.description}</p><div className="tag-list">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-actions"><a href={p.github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={14}/></a><a href={p.apk} target="_blank" rel="noreferrer"><Download size={15}/> APK <ArrowUpRight size={14}/></a><button onClick={()=>setDemo(p)}><Play size={14} fill="currentColor"/> Play demo</button></div></div>
+        </motion.article>)}</div>
+        <article className="academic-project"><div className="academic-image"><img src={`${A}images/resume.png`} alt="AI Resume Analyzer preview" loading="lazy"/></div><div className="academic-content"><p className="section-kicker">ACADEMIC PROJECT <span>/ FINAL YEAR</span></p><h3>AI Resume Analyzer</h3><p>A final-year B.Sc. IT project focused on resume analysis, skill identification, candidate scoring and feedback using Python, Streamlit and SQLite.</p><div className="tag-list"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>NLP</span></div><div className="academic-links"><a className="text-link" href="https://github.com/utsavsingh1920/AI-Resume-Analyzer" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={15}/></a><a className="text-link" href="https://utsav-ai-resume-analyzer.streamlit.app/" target="_blank" rel="noreferrer">Live project <ArrowUpRight size={16}/></a></div></div></article>
+      </section>
+
+      <section className="section education-section" id="education"><div className="container education-layout"><SectionHeading index="04" eyebrow="THE FOUNDATION" title={<>Built on a strong<br/><span className="gradient-text">foundation.</span></>}/><div className="education-card"><div className="education-top"><span>2023 — 2026</span><span className="education-badge">UNDERGRADUATE</span></div><div className="education-score"><strong>9.63</strong><small>CGPA / 10</small></div><GraduationCap className="education-icon" size={29}/><h3>Bachelor of Science<br/>in Information Technology</h3><p>University of Mumbai</p><p className="college-name">Matrushri Kashiben Motilal Patel Senior College of Commerce and Science</p><div className="education-line"/></div></div></section>
+
+      <section className="section container contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><div className="contact-copy"><p className="section-kicker">HAVE A PROJECT OR OPPORTUNITY? <span>/ 05</span></p><h2>Let's make<br/><span className="gradient-text">something useful.</span></h2><p>Interested in Flutter development, thoughtful product experiences and opportunities to build useful applications. If you have a role, project or idea in mind, I would be glad to connect.</p><a className="btn btn-primary" href="mailto:singhutsav0007@gmail.com?subject=Let's%20connect">Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-links"><a href="mailto:singhutsav0007@gmail.com"><span><Mail/> EMAIL</span><b>singhutsav0007@gmail.com</b><ArrowUpRight/></a><a href="https://github.com/utsavsingh1920" target="_blank" rel="noreferrer"><span><Github/> GITHUB</span><b>github.com/utsavsingh1920</b><ArrowUpRight/></a><a href="https://www.linkedin.com/in/utsavsingh-it/" target="_blank" rel="noreferrer"><span><Linkedin/> LINKEDIN</span><b>Utsav Singh</b><ArrowUpRight/></a></div></div></section>
+    </main>
+
+    <footer className="footer container"><a className="brand" href="#home">US<span>.</span></a><p>Designed with curiosity. Built with code.</p><span>© {new Date().getFullYear()} Utsav Singh</span></footer>
+    <AnimatePresence>{demo&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)setDemo(null)}}><motion.div className="demo-modal" role="dialog" aria-modal="true" aria-label={`${demo.name} app demo`} initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:15}}><div className="modal-head"><div><p>PROJECT WALKTHROUGH</p><h3>{demo.name} <span>APP DEMO</span></h3></div><button onClick={()=>setDemo(null)} aria-label="Close demo"><X/></button></div><video key={demo.video} src={`${A}${demo.video}`} controls autoPlay playsInline preload="metadata">Your browser does not support HTML video.</video><p className="modal-hint">Use the player controls to pause, adjust volume or watch fullscreen.</p></motion.div></motion.div>}</AnimatePresence>
+    <AnimatePresence>{showTop&&<motion.a className="back-top" href="#home" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:10}} aria-label="Back to top"><ChevronUp/></motion.a>}</AnimatePresence>
+  </>
+}
+function SectionHeading({index,eyebrow,title,note}){return <div className="section-heading"><div><p className="section-kicker">{eyebrow} <span>/ {index}</span></p><h2>{title}</h2></div>{note&&<p className="section-note">{note}</p>}</div>}
+function Fact({icon:Icon,label,value}){return <div className="fact-row"><span className="fact-icon"><Icon size={18}/></span><div><small>{label}</small><b>{value}</b></div></div>}
+
+createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>)
