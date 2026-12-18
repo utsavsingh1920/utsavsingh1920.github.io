@@ -16,12 +16,14 @@ const projects = [
   { name:'DHANVIQ', category:'Personal finance · Mobile application', number:'04', image:'images/dhanviq.png', video:'videos/dhanviq-demo.mp4', github:'https://github.com/utsavsingh1920/DHANVIQ', apk:'https://github.com/utsavsingh1920/DHANVIQ/releases/latest', description:'A personal finance app to record income and expenses, set monthly budgets, manage savings goals and view spending insights. Data is stored locally.', tags:['Flutter','Dart','SharedPreferences','Local Storage'] },
 ]
 const skills = [
-  {icon:Code2,title:'Flutter & Dart',detail:'Cross-platform app development'},
-  {icon:Layers3,title:'Architecture',detail:'MVVM · Clean Architecture · SOLID'},
-  {icon:Cpu,title:'State management',detail:'Bloc · Cubit'},
-  {icon:Globe,title:'API integration',detail:'REST APIs · Dio · JSON'},
-  {icon:Database,title:'Local storage',detail:'SQLite · SharedPreferences'},
-  {icon:Terminal,title:'Developer tools',detail:'Git · GitHub · Firebase'},
+  {icon:Code2,title:'Flutter & Dart',detail:'Cross-platform development · Responsive UI',group:'Mobile development'},
+  {icon:Layers3,title:'App architecture',detail:'Clean Architecture · MVVM · SOLID',group:'Architecture'},
+  {icon:Cpu,title:'State management',detail:'BLoC · Cubit',group:'Architecture'},
+  {icon:Globe,title:'API integration',detail:'REST APIs · Dio · JSON',group:'Backend & data'},
+  {icon:Database,title:'Local persistence',detail:'SQLite · Isar · SharedPreferences',group:'Backend & data'},
+  {icon:Smartphone,title:'Navigation & UI',detail:'GoRouter · Material Design · Responsive layouts',group:'Mobile development'},
+  {icon:Sparkles,title:'Firebase',detail:'Firebase project setup & app integration',group:'Tools & delivery'},
+  {icon:Terminal,title:'Developer workflow',detail:'Git · GitHub · GitHub Actions · Fastlane',group:'Tools & delivery'},
 ]
 const navItems = [['About','about'],['Skills','skills'],['Projects','projects'],['Education','education'],['Contact','contact']]
 
@@ -66,7 +68,7 @@ function App(){
           <p className="eyebrow">HELLO, I'M</p>
           <h1>Utsav<br/><span className="gradient-text">Singh</span><span className="hero-period">.</span></h1>
           <div className="role-line"><span className="role-mark"/> Flutter Developer <i>·</i> Mobile App Engineer</div>
-          <p className="hero-description">I build thoughtful mobile experiences with <strong>Flutter and Dart</strong> — turning ideas into useful, intuitive applications.</p>
+          <p className="hero-description">I build thoughtful mobile experiences with <strong>Flutter and Dart</strong> — turning ideas into useful, intuitive applications, with a focus on clean architecture and polished interfaces.</p>
           <div className="hero-buttons">
             <a className="btn btn-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
             <a className="btn btn-secondary" href={`${A}files/Resume_Utsav_Singh.pdf`} download>Download résumé <Download size={16}/></a>
@@ -104,8 +106,8 @@ function App(){
       </section>
 
       <section className="section skills-section" id="skills"><div className="container">
-        <SectionHeading index="02" eyebrow="WHAT I WORK WITH" title={<>A practical<br/><span className="gradient-text">toolkit.</span></>} note="The tools and concepts I use to turn product ideas into reliable mobile experiences."/>
-        <div className="skills-grid">{skills.map((s,i)=><motion.div className="skill-card" key={s.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.06}}><div className="skill-icon"><s.icon size={21}/></div><div><h3>{s.title}</h3><p>{s.detail}</p></div><span className="skill-arrow"><ArrowUpRight size={17}/></span></motion.div>)}</div>
+        <SectionHeading index="02" eyebrow="WHAT I WORK WITH" title={<>A practical<br/><span className="gradient-text">toolkit.</span></>} note="A practical toolkit across Flutter development, app architecture, data integration and delivery."/>
+        <div className="skills-intro"><span>08 CORE SKILL AREAS</span><span>TOOLS I USE TO BUILD AND SHIP</span></div><div className="skills-grid">{skills.map((s,i)=><motion.div className="skill-card" key={s.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.06}}><div className="skill-icon"><s.icon size={21}/></div><div><h3>{s.title}</h3><p>{s.detail}</p></div><span className="skill-arrow"><ArrowUpRight size={17}/></span></motion.div>)}</div>
         <div className="skill-footnote"><span className="mini-dot"/> Always learning, always building.</div>
       </div></section>
 
@@ -118,9 +120,9 @@ function App(){
         <article className="academic-project"><div className="academic-image"><img src={`${A}images/resume.png`} alt="AI Resume Analyzer preview" loading="lazy"/></div><div className="academic-content"><p className="section-kicker">ACADEMIC PROJECT <span>/ FINAL YEAR</span></p><h3>AI Resume Analyzer</h3><p>A final-year B.Sc. IT project focused on resume analysis, skill identification, candidate scoring and feedback using Python, Streamlit and SQLite.</p><div className="tag-list"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>NLP</span></div><div className="academic-links"><a className="text-link" href="https://github.com/utsavsingh1920/AI-Resume-Analyzer" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={15}/></a><a className="text-link" href="https://utsav-ai-resume-analyzer.streamlit.app/" target="_blank" rel="noreferrer">Live project <ArrowUpRight size={16}/></a></div></div></article>
       </section>
 
-      <section className="section education-section" id="education"><div className="container education-layout"><SectionHeading index="04" eyebrow="THE FOUNDATION" title={<>Built on a strong<br/><span className="gradient-text">foundation.</span></>}/><div className="education-card"><div className="education-top"><span>2023 — 2026</span><span className="education-badge">UNDERGRADUATE</span></div><div className="education-score"><strong>9.63</strong><small>CGPA / 10</small></div><GraduationCap className="education-icon" size={29}/><h3>Bachelor of Science<br/>in Information Technology</h3><p>University of Mumbai</p><p className="college-name">Matrushri Kashiben Motilal Patel Senior College of Commerce and Science</p><div className="education-line"/></div></div></section>
+      <section className="section education-section" id="education"><div className="container education-layout"><SectionHeading index="04" eyebrow="THE FOUNDATION" title={<>Built on a strong<br/><span className="gradient-text">foundation.</span></>}/><div className="education-card"><div className="education-top"><span>2023 — 2026</span><span className="education-badge">UNDERGRADUATE</span></div><div className="education-score"><strong>9.63</strong><small>CGPA / 10</small></div><GraduationCap className="education-icon" size={29}/><h3>Bachelor of Science<br/>in Information Technology</h3><p className="education-university">University of Mumbai</p><p className="college-name">Matrushri Kashiben Motilal Patel Senior College of Commerce and Science</p><div className="education-meta"><span>DEGREE</span><b>B.Sc. Information Technology</b></div><div className="education-line"/></div></div></section>
 
-      <section className="section container contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><div className="contact-copy"><p className="section-kicker">HAVE A PROJECT OR OPPORTUNITY? <span>/ 05</span></p><h2>Let's make<br/><span className="gradient-text">something useful.</span></h2><p>Interested in Flutter development, thoughtful product experiences and opportunities to build useful applications. If you have a role, project or idea in mind, I would be glad to connect.</p><a className="btn btn-primary" href="mailto:singhutsav0007@gmail.com?subject=Let's%20connect">Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-links"><a href="mailto:singhutsav0007@gmail.com"><span><Mail/> EMAIL</span><b>singhutsav0007@gmail.com</b><ArrowUpRight/></a><a href="https://github.com/utsavsingh1920" target="_blank" rel="noreferrer"><span><Github/> GITHUB</span><b>github.com/utsavsingh1920</b><ArrowUpRight/></a><a href="https://www.linkedin.com/in/utsavsingh-it/" target="_blank" rel="noreferrer"><span><Linkedin/> LINKEDIN</span><b>Utsav Singh</b><ArrowUpRight/></a></div></div></section>
+      <section className="section container contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><div className="contact-copy"><p className="section-kicker">HAVE A PROJECT OR OPPORTUNITY? <span>/ 05</span></p><h2>Let's make<br/><span className="gradient-text">something useful.</span></h2><p>Interested in Flutter development, thoughtful product experiences and opportunities to build useful applications. If you have a role, project or idea in mind, I would be glad to connect. The best way to reach me is by email or LinkedIn.</p><a className="btn btn-primary" href="mailto:singhutsav0007@gmail.com?subject=Let's%20connect">Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-links"><a href="mailto:singhutsav0007@gmail.com"><span><Mail/> EMAIL</span><b>singhutsav0007@gmail.com</b><ArrowUpRight/></a><a href="https://github.com/utsavsingh1920" target="_blank" rel="noreferrer"><span><Github/> GITHUB</span><b>github.com/utsavsingh1920</b><ArrowUpRight/></a><a href="https://www.linkedin.com/in/utsavsingh-it/" target="_blank" rel="noreferrer"><span><Linkedin/> LINKEDIN</span><b>Utsav Singh</b><ArrowUpRight/></a></div></div></section>
     </main>
 
     <footer className="footer container"><a className="brand" href="#home">US<span>.</span></a><p>Designed with curiosity. Built with code.</p><span>© {new Date().getFullYear()} Utsav Singh</span></footer>

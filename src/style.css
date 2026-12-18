@@ -360,3 +360,108 @@ p, h1, h2, h3 {
   max-width: 100%;
   overflow: hidden;
 }
+
+
+/* PORTFOLIO POLISH — clearer hierarchy, stronger project previews and skills */
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(420px, .95fr);
+  gap: clamp(34px, 5vw, 76px);
+}
+.hero-copy { max-width: 610px; }
+.hero-art { min-width: 0; }
+.portrait-wrap {
+  width: min(310px, 72%);
+  height: 405px;
+}
+.hero-description { max-width: 540px; font-size: 15px; line-height: 1.95; }
+.hero-socials { flex-wrap: wrap; }
+
+.skills-intro {
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin:-12px 0 19px; color:#817b9b;
+  font:9px var(--mono); letter-spacing:.12em;
+}
+.skills-intro span:first-child { color:#c4b5fd; }
+.skills-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.skill-card {
+  min-height:138px; align-items:flex-start; padding:21px 18px;
+  gap:13px; flex-direction:column; position:relative;
+  background:linear-gradient(145deg,rgba(167,139,250,.075),rgba(255,255,255,.012));
+}
+.skill-icon { width:42px; height:42px; }
+.skill-card h3 { font-size:14px; }
+.skill-card p { color:#aaa6bd; font-size:11px; line-height:1.65; padding-right:8px; }
+.skill-arrow { position:absolute; right:16px; top:17px; }
+.skill-footnote { font-size:10px; line-height:1.7; }
+
+.projects-grid { gap:24px; }
+.project-card { border-radius:18px; }
+.project-visual { height:315px; }
+.project-visual img { padding:17px; }
+.project-content { padding:27px; }
+.project-category { font-size:10px; letter-spacing:.035em; }
+.project-content h3 { font-size:30px; margin-bottom:13px; }
+.project-description { min-height:88px; color:#c0bdce; font-size:12px; line-height:1.85; }
+.tag-list { gap:8px; margin-top:19px; }
+.tag-list span { font-size:10px; padding:7px 9px; color:#d4cbed; }
+.project-actions { gap:18px; margin-top:23px; padding-top:19px; }
+.project-actions a,.project-actions button { font-size:11px; }
+.academic-project { gap:44px; padding:30px; }
+.academic-image { min-height:290px; }
+.academic-content>p:not(.section-kicker) { font-size:12px; line-height:1.9; color:#c0bdce; }
+
+.education-card { padding:38px; }
+.education-card h3 { max-width:420px; font-size:28px; }
+.education-university { font-size:14px !important; color:#e7e1f7 !important; }
+.education-card .college-name { max-width:390px; font-size:11px; }
+.education-meta {
+  display:flex; flex-direction:column; gap:6px; margin-top:22px; padding-top:17px;
+  border-top:1px solid rgba(255,255,255,.09);
+}
+.education-meta span { color:#8e88a8; font:9px var(--mono); letter-spacing:.12em; }
+.education-meta b { color:#e5e1f3; font-size:12px; }
+
+.contact-panel { padding:64px; gap:72px; }
+.contact-copy>p:not(.section-kicker) { font-size:13px; line-height:1.95; }
+.contact-links>a { padding:20px 0; }
+.contact-links b { font-size:13px; }
+.contact-links>a>span { font-size:10px; }
+.contact-links>a>svg { width:17px; height:17px; }
+
+@media(max-width:1100px) {
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .hero-art { max-width:700px; }
+  .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .projects-grid { max-width:820px; }
+  .project-visual { height:clamp(280px,42vw,390px); }
+  .contact-panel { padding:44px; gap:35px; }
+}
+@media(max-width:760px) {
+  .hero { gap:8px; }
+  .hero-art { height:405px; }
+  .portrait-wrap { width:min(66vw,250px); height:min(84vw,320px); }
+  .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .skill-card { min-height:132px; padding:15px 13px; }
+  .skill-card h3 { font-size:12px; }
+  .skill-card p { font-size:10px; }
+  .skills-intro { font-size:8px; margin-top:-4px; }
+  .project-visual { height:clamp(235px,68vw,320px); }
+  .project-content { padding:20px; }
+  .project-content h3 { font-size:25px; }
+  .project-description { font-size:11px; line-height:1.8; }
+  .tag-list span { font-size:9px; }
+  .academic-project { padding:17px; gap:18px; }
+  .academic-image { min-height:200px; }
+  .education-card { padding:25px 22px; }
+  .education-card h3 { font-size:23px; max-width:70%; }
+  .education-score { right:20px; top:64px; }
+  .contact-panel { padding:27px 21px; }
+  .contact-links b { font-size:11px; }
+}
+@media(max-width:380px) {
+  .skills-grid { grid-template-columns:1fr; }
+  .skill-card { min-height:unset; flex-direction:row; align-items:center; }
+  .skill-card>div:nth-child(2) { min-width:0; }
+  .skill-card p { padding-right:12px; }
+  .project-actions { gap:12px; }
+}
