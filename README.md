@@ -21,3 +21,26 @@ The production website is generated in `dist/`.
 6. Your site will be available at `https://utsavsingh1920.github.io`.
 
 The included workflow builds the Vite app and deploys the `dist` folder automatically on every push to `main`.
+
+## Premium responsive update
+
+The portfolio now uses one responsive hero layout:
+- Desktop/laptop: introduction and actions on the left, the larger portrait composition on the right.
+- Mobile: a compact circular portrait sits to the right of the two-line name; the large desktop portrait composition is hidden to keep the first screen compact.
+- Existing project cards, video demos, resume download, navigation, sections and links are retained.
+
+### Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+### Create a production build
+
+```bash
+npm run build
+npm run preview
+```
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the `dist` folder and deploys it to GitHub Pages when changes are pushed to `main`.
