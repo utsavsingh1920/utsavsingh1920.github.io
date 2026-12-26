@@ -818,3 +818,15 @@ p, h1, h2, h3 {
     display: flex !important;
   }
 }
+/* Bigger mobile profile portrait */
+@media (max-width: 760px) {
+  .hero-name-row {
+    grid-template-columns: minmax(0, 1fr) clamp(80px, 25vw, 102px);
+    column-gap: 10px;
+  }
+
+  .mobile-portrait {
+    width: clamp(80px, 25vw, 102px);
+    height: clamp(80px, 25vw, 102px);
+  }
+}
