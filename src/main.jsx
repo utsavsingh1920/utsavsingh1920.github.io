@@ -66,7 +66,12 @@ function App(){
         <div className="hero-copy">
           <div className="availability"><span className="pulse"/> OPEN TO OPPORTUNITIES</div>
           <p className="eyebrow">HELLO, I'M</p>
-          <h1>Utsav<br/><span className="gradient-text">Singh</span><span className="hero-period">.</span></h1>
+          <div className="hero-name-row">
+            <h1>Utsav<br/><span className="gradient-text">Singh</span><span className="hero-period">.</span></h1>
+            <div className="mobile-portrait" aria-label="Portrait of Utsav Singh">
+              <img src={`${A}images/utsav.jpeg`} alt="Utsav Singh"/>
+            </div>
+          </div>
           <div className="role-line"><span className="role-mark"/> Flutter Developer <i>·</i> Mobile App Engineer</div>
           <p className="hero-description">I build thoughtful mobile experiences with <strong>Flutter and Dart</strong> — turning ideas into useful, intuitive applications, with a focus on clean architecture and polished interfaces.</p>
           <div className="hero-buttons">
