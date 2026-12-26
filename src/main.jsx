@@ -69,7 +69,7 @@ function App(){
           <div className="hero-name-row">
             <h1>Utsav<br/><span className="gradient-text">Singh</span><span className="hero-period">.</span></h1>
             <div className="mobile-portrait" aria-label="Portrait of Utsav Singh">
-              <img src={`${A}images/utsav.jpeg`} alt="Utsav Singh"/>
+              <img src={`${A}assets/images/utsav.jpeg`} alt="Utsav Singh"/>
             </div>
           </div>
           <div className="role-line"><span className="role-mark"/> Flutter Developer <i>·</i> Mobile App Engineer</div>
@@ -86,7 +86,7 @@ function App(){
         </div>
         <div className="hero-art">
           <div className="art-glow"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/>
-          <div className="portrait-wrap"><img src={`${A}images/utsav.jpeg`} alt="Utsav Singh"/></div>
+          <div className="portrait-wrap"><img src={`${A}assets/images/utsav.jpeg`} alt="Utsav Singh"/></div>
           <div className="floating-card flutter-card"><span className="flutter-symbol">F</span><div><b>Flutter</b><small>Building for every screen</small></div></div>
           <div className="floating-card score-card"><strong>9.63</strong><div><b>CGPA</b><small>University of Mumbai</small></div></div>
           <div className="art-caption">DESIGN MINDED <span/> CODE DRIVEN</div>
@@ -139,3 +139,4 @@ function SectionHeading({index,eyebrow,title,note}){return <div className="secti
 function Fact({icon:Icon,label,value}){return <div className="fact-row"><span className="fact-icon"><Icon size={18}/></span><div><small>{label}</small><b>{value}</b></div></div>}
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>)
+
