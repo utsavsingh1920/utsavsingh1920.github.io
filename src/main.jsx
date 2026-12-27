@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
   Menu, X, Play, Download, Code2, Smartphone, Layers3, Sparkles, MapPin,
-  GraduationCap, ExternalLink, ChevronUp, Terminal, Database, Globe, Cpu, Sun, Moon
+  GraduationCap, ExternalLink, ChevronUp, Terminal, Database, Globe, Cpu
 } from 'lucide-react'
 import './style.css'
 
@@ -36,16 +36,6 @@ function App() {
   const [active, setActive] = useState('home')
   const [demo, setDemo] = useState(null)
   const [showTop, setShowTop] = useState(false)
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') || 'dark' }
-    catch { return 'dark' }
-  })
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try { localStorage.setItem('portfolio-theme', theme) } catch { }
-  }, [theme])
-
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 500)
@@ -75,18 +65,7 @@ function App() {
     <header className="topbar">
       <div className="topbar-inner container">
         <a className="brand" href="#home" onClick={closeMenu}>US<span>.</span></a>
-        <div className="header-actions">
-          <button
-            className="theme-toggle"
-            onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-        </div>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav className={`nav ${menuOpen ? 'nav-open' : ''}`}>
           {navItems.map(([label, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
           <a className="nav-resume" href={`${A}files/Resume_Utsav_Singh.pdf`} download onClick={closeMenu}>Resume <Download size={15} /></a>
