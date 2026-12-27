@@ -1102,3 +1102,38 @@ p, h1, h2, h3 {
     object-position: center 25%;
   }
 }
+
+
+/* HERO ART CAPTION FIX — keep both labels fully visible on compact laptops.
+   The caption stays below the portrait with its own clear space. */
+@media (min-width: 901px) {
+  .hero-art {
+    overflow: visible;
+    padding-bottom: 34px;
+  }
+
+  .art-caption {
+    left: 0;
+    right: 0;
+    bottom: 5px;
+    z-index: 3;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.5;
+    font-size: clamp(8px, .72vw, 9px);
+    letter-spacing: .14em;
+  }
+}
+
+/* On narrow tablets the full hero artwork is intentionally hidden,
+   so its decorative caption cannot appear partially or be clipped. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero-art {
+    display: none !important;
+  }
+
+  .art-caption {
+    display: none !important;
+  }
+}
