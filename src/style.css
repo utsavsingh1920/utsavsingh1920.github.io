@@ -3448,3 +3448,40 @@ h3 {
     display: none !important;
   }
 }
+
+/* PROJECT IMAGE DISPLAY — consistent 16:9 cards on desktop and mobile.
+   Images fill the frame without internal padding or letterboxing. */
+.project-visual {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep the additional academic project preview consistent as well. */
+.academic-image {
+  width: 100%;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.academic-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none !important;
+  padding: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
