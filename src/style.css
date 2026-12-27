@@ -821,13 +821,13 @@ p, h1, h2, h3 {
 /* FINAL: 35% larger mobile profile portrait */
 @media (max-width: 760px) {
   .hero-name-row {
-    grid-template-columns: minmax(0, 1fr) clamp(88px, 29vw, 115px);
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 35vw, 145px);
     column-gap: 8px;
   }
 
   .mobile-portrait {
-    width: clamp(88px, 29vw, 115px);
-    height: clamp(88px, 29vw, 115px);
+    width: clamp(100px, 35vw, 145px);
+    height: clamp(100px, 35vw, 145px);
   }
 }
 
@@ -936,7 +936,7 @@ p, h1, h2, h3 {
 
   .hero-name-row {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) clamp(88px, 29vw, 115px);
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 35vw, 145px);
     align-items: center;
     column-gap: 8px;
     width: 100%;
@@ -948,8 +948,8 @@ p, h1, h2, h3 {
 
   .mobile-portrait {
     display: block !important;
-    width: clamp(88px, 29vw, 115px);
-    height: clamp(88px, 29vw, 115px);
+    width: clamp(100px, 35vw, 145px);
+    height: clamp(100px, 35vw, 145px);
     flex: 0 0 auto;
     overflow: hidden;
     border-radius: 50%;
