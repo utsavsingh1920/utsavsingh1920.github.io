@@ -5,17 +5,17 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
   Menu, X, Play, Download, Code2, Smartphone, Layers3, Sparkles, MapPin,
-  GraduationCap, ExternalLink, ChevronUp, Terminal, Database, Globe, Cpu, Sun, Moon
+  GraduationCap, ExternalLink, ChevronUp, Terminal, Database, Globe, Cpu
 } from 'lucide-react'
 import './style.css'
 
 const A = '/assets/'
 
 const projects = [
-  { name: 'PINWRON', category: 'Visual discovery · Mobile application', number: '01', image: 'images/pinwron.png', video: 'videos/pinwron-demo.mp4', github: 'https://github.com/utsavsingh1920/pinwron', apk: 'https://github.com/utsavsingh1920/pinwron/releases/latest', description: 'A Pinterest-inspired visual discovery app. Explore image ideas, browse categories, search content, create Pins from your gallery, save favourites and organize them into collections.', tags: ['Flutter', 'Dart', 'Material 3', 'GoRouter', 'SharedPreferences', 'Image Picker'], featured: true },
-  { name: 'SONEXA', category: 'Music player · Mobile application', number: '02', image: 'images/sonexa.png', video: 'videos/sonexa-demo.mp4', github: 'https://github.com/utsavsingh1920/SONEXA', apk: 'https://github.com/utsavsingh1920/SONEXA/releases/latest', description: 'A Flutter music app with a home screen, music search, library, playback controls and a mini player. Focused on mobile UI, music playback and song discovery.', tags: ['Flutter', 'Dart', 'REST APIs', 'Audio'] },
-  { name: 'FREEGI', category: 'Grocery delivery · Mobile application', number: '03', image: 'images/freegi.png', video: 'videos/freegi-demo.mp4', github: 'https://github.com/utsavsingh1920/freegi', apk: 'https://github.com/utsavsingh1920/freegi/releases/latest', description: 'A grocery delivery application concept focused on a smooth shopping journey, product discovery and an intuitive mobile experience.', tags: ['Flutter', 'Dart', 'Location', 'Local Storage'] },
-  { name: 'DHANVIQ', category: 'Personal finance · Mobile application', number: '04', image: 'images/dhanviq.png', video: 'videos/dhanviq-demo.mp4', github: 'https://github.com/utsavsingh1920/DHANVIQ', apk: 'https://github.com/utsavsingh1920/DHANVIQ/releases/latest', description: 'A personal finance app to record income and expenses, set monthly budgets, manage savings goals and view spending insights. Data is stored locally.', tags: ['Flutter', 'Dart', 'SharedPreferences', 'Local Storage'] },
+  { name: 'PINWRON', category: 'Visual discovery · Mobile application', image: 'images/pinwron.png', video: 'videos/pinwron-demo.mp4', github: 'https://github.com/utsavsingh1920/pinwron', apk: 'https://github.com/utsavsingh1920/pinwron/releases/latest', description: 'A Pinterest-inspired visual discovery app. Explore image ideas, browse categories, search content, create Pins from your gallery, save favourites and organize them into collections.', tags: ['Flutter', 'Dart', 'Material 3', 'GoRouter', 'SharedPreferences', 'Image Picker'] },
+  { name: 'SONEXA', category: 'Music player · Mobile application', image: 'images/sonexa.png', video: 'videos/sonexa-demo.mp4', github: 'https://github.com/utsavsingh1920/SONEXA', apk: 'https://github.com/utsavsingh1920/SONEXA/releases/latest', description: 'A Flutter music app with a home screen, music search, library, playback controls and a mini player. Focused on mobile UI, music playback and song discovery.', tags: ['Flutter', 'Dart', 'REST APIs', 'Audio'] },
+  { name: 'FREEGI', category: 'Grocery delivery · Mobile application', image: 'images/freegi.png', video: 'videos/freegi-demo.mp4', github: 'https://github.com/utsavsingh1920/freegi', apk: 'https://github.com/utsavsingh1920/freegi/releases/latest', description: 'A grocery delivery application concept focused on a smooth shopping journey, product discovery and an intuitive mobile experience.', tags: ['Flutter', 'Dart', 'Location', 'Local Storage'] },
+  { name: 'DHANVIQ', category: 'Personal finance · Mobile application', image: 'images/dhanviq.png', video: 'videos/dhanviq-demo.mp4', github: 'https://github.com/utsavsingh1920/DHANVIQ', apk: 'https://github.com/utsavsingh1920/DHANVIQ/releases/latest', description: 'A personal finance app to record income and expenses, set monthly budgets, manage savings goals and view spending insights. Data is stored locally.', tags: ['Flutter', 'Dart', 'SharedPreferences', 'Local Storage'] },
 ]
 
 const skills = [
@@ -36,16 +36,6 @@ function App() {
   const [active, setActive] = useState('home')
   const [demo, setDemo] = useState(null)
   const [showTop, setShowTop] = useState(false)
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') || 'dark' }
-    catch { return 'dark' }
-  })
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try { localStorage.setItem('portfolio-theme', theme) } catch { }
-  }, [theme])
-
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 500)
@@ -75,18 +65,7 @@ function App() {
     <header className="topbar">
       <div className="topbar-inner container">
         <a className="brand" href="#home" onClick={closeMenu}>US<span>.</span></a>
-        <div className="header-actions">
-          <button
-            className="theme-toggle"
-            onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-        </div>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav className={`nav ${menuOpen ? 'nav-open' : ''}`}>
           {navItems.map(([label, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
           <a className="nav-resume" href={`${A}files/Resume_Utsav_Singh.pdf`} download onClick={closeMenu}>Resume <Download size={15} /></a>
@@ -180,7 +159,7 @@ function App() {
         </div>
 
         <div className="projects-grid">
-          {projects.map((p, i) => <motion.article className={`project-card ${p.featured ? 'featured-project' : ''}`} key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5, delay: i * .07 }}>
+          {projects.map((p, i) => <motion.article className="project-card" key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5, delay: i * .07 }}>
             <div className="project-visual">
               <img src={`${A}${p.image}`} alt={`${p.name} application preview`} loading="lazy" />
               <a className="image-link" href={p.github} target="_blank" rel="noreferrer" aria-label={`View ${p.name} on GitHub`}><ArrowUpRight /></a>
