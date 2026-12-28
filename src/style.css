@@ -3526,3 +3526,24 @@ h3 {
   object-fit: cover;
   object-position: center;
 }
+/* AI RESUME ANALYZER — match the other project image frames */
+.academic-image {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: block;
+  border-radius: 11px;
+}
+
+.academic-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
