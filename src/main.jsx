@@ -185,10 +185,10 @@ function App() {
             <h3>AI Resume Analyzer</h3>
             <p>A final-year B.Sc. IT project focused on resume analysis, skill identification, candidate scoring and feedback using Python, Streamlit and SQLite.</p>
             <div className="tag-list"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>NLP</span></div>
-            <div className="academic-links">
-              <a className="text-link" href="https://github.com/utsavsingh1920/AI-Resume-Analyzer" target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ArrowUpRight size={15} /></a>
-              <a className="text-link" href="https://utsav-ai-resume-analyzer.streamlit.app/" target="_blank" rel="noreferrer">Live project <ArrowUpRight size={16} /></a>
-              <a className="text-link" href="#projects" onClick={e => { e.preventDefault(); setDemo({ name: 'AI Resume Analyzer', video: 'videos/ai-resume-analyzer-demo.mp4' }) }}><Play size={14} fill="currentColor" /> Play demo</a>
+            <div className="academic-links" style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', gap: 'clamp(8px, 2vw, 16px)' }}>
+              <a className="text-link" style={{ whiteSpace: 'nowrap', flex: '0 0 auto' }} href="https://github.com/utsavsingh1920/AI-Resume-Analyzer" target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ArrowUpRight size={15} /></a>
+              <a className="text-link" style={{ whiteSpace: 'nowrap', flex: '0 0 auto' }} href="https://utsav-ai-resume-analyzer.streamlit.app/" target="_blank" rel="noreferrer">Live <ArrowUpRight size={16} /></a>
+              <a className="text-link" style={{ whiteSpace: 'nowrap', flex: '0 0 auto' }} href="#projects" onClick={e => { e.preventDefault(); setDemo({ name: 'AI Resume Analyzer', video: 'videos/ai-resume-analyzer-demo.mp4' }) }}><Play size={14} fill="currentColor" /> Play demo</a>
             </div>
           </div>
         </article>
