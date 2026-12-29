@@ -188,6 +188,7 @@ function App() {
             <div className="academic-links">
               <a className="text-link" href="https://github.com/utsavsingh1920/AI-Resume-Analyzer" target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ArrowUpRight size={15} /></a>
               <a className="text-link" href="https://utsav-ai-resume-analyzer.streamlit.app/" target="_blank" rel="noreferrer">Live project <ArrowUpRight size={16} /></a>
+              <a className="text-link" href="#projects" onClick={e => { e.preventDefault(); setDemo({ name: 'AI Resume Analyzer', video: 'videos/ai-resume-analyzer-demo.mp4' }) }}><Play size={14} fill="currentColor" /> Play demo</a>
             </div>
           </div>
         </article>
